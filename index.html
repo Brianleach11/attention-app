@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; connect-src 'self' https://storage.googleapis.com https://tfhub.dev data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attention Monitor</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+      .root {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        background: #0b0b0b;
+        color: #eaeaea;
+      }
+      .card {
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: #151515;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        width: 520px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      video {
+        width: 240px;
+        height: 180px;
+        background: #000;
+        border-radius: 8px;
+      }
+      canvas {
+        position: absolute;
+        left: -9999px;
+      }
+      .status {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .ok {
+        background: #0b3;
+        color: #021;
+      }
+      .dim {
+        background: #b30;
+        color: #210;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      button {
+        background: #2a2a2a;
+        color: #fff;
+        border: 1px solid #3a3a3a;
+        padding: 6px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="root">
+      <div class="card">
+        <div class="row">
+          <video id="video" autoplay playsinline muted></video>
+          <div>
+            <div class="status">
+              Attention:
+              <span id="attn-pill" class="pill dim">not looking</span>
+            </div>
+            <div class="status">FPS: <span id="fps">0</span></div>
+            <div class="status">Brightness: <span id="bval">-</span></div>
+            <div class="controls">
+              <button id="toggle">Pause</button>
+              <button id="reveal">Set Bright</button>
+              <button id="hide">Set Dim</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>
